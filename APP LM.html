@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lampada Magica Macapá - Catálogo Mágico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis de Cores da Lampada Magica */
+        :root {
+            --primary-purple: #8A2BE2; /* Roxo principal */
+            --light-purple: #D8BFD8; /* Lilás */
+            --accent-pink: #FF69B4; /* Rosa */
+            --text-dark: #333;
+            --text-light: #f9f9f9;
+            --bg-light: #f9f9f9;
+            --bg-dark: #2c2c2c;
+            --border-color: #eee;
+            --success-green: #28a745; /* Verde para botões de sucesso/ação */
+            --success-green-dark: #218838; /* Verde mais escuro para hover */
+        }
+
+        /* Reset Básico e Fontes */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Layout Principal */
+        .app-container {
+            max-width: 480px; /* Largura típica de celular */
+            margin: 0 auto;
+            background-color: #fff;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: var(--primary-purple);
+            color: var(--text-light);
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.4rem; /* Tamanho maior para o nome da loja */
+            font-weight: 700;
+            margin-bottom: 0.2rem; /* Espaçamento entre o nome e o catálogo */
+        }
+
+        header p.header-slogan {
+            font-size: 1.1rem; /* Tamanho para o "Catálogo Mágico" */
+            font-weight: 600;
+            color: var(--text-light); /* Branco para destaque */
+            letter-spacing: 1px; /* Espaçamento entre letras */
+            /* text-shadow removido conforme solicitado */
+            display: flex; /* Para alinhar o ícone e o texto */
+            justify-content: center;
+            align-items: center;
+            gap: 5px; /* Espaço entre o ícone e o texto */
+        }
+
+        header p.header-slogan .magic-icon {
+            font-size: 1.2rem; /* Tamanho do ícone */
+            line-height: 1; /* Alinhamento vertical */
+            color: var(--accent-pink); /* Cor do ícone */
+        }
+
+        /* Navegação (Exemplo de abas) */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            background-color: var(--light-purple);
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            font-weight: 400;
+            transition: background-color 0.3s ease;
+            border-radius: 5px;
+        }
+
+        nav a.active,
+        nav a:hover {
+            background-color: var(--accent-pink);
+            color: var(--text-light);
+        }
+
+        /* Conteúdo Principal */
+        main {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto; /* Para rolagem do conteúdo */
+        }
+
+        /* Seção de Produtos */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 1rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-card h3 {
+            font-size: 1rem;
+            margin: 0.8rem 0.5rem 0.3rem;
+            color: var(--primary-purple);
+        }
+
+        .product-card p.price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-pink);
+            margin-bottom: 0.5rem;
+        }
+
+        .product-card button {
+            background-color: var(--primary-purple);
+            color: var(--text-light);
+            border: none;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .product-card button:hover {
+            background-color: var(--accent-pink);
+        }
+
+        /* Seção de Carrinho/Formulário (Exemplo) */
+        .cart-section, .checkout-form {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin-top: 1.5rem;
+        }
+
+        .cart-section h2, .checkout-form h2 {
+            color: var(--primary-purple);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .cart-item-info span {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-item-actions button {
+            background-color: var(--light-purple);
+            color: var(--text-dark);
+            border: none;
+            padding: 0.3rem 0.6rem;
+            border-radius: 3px;
+            cursor: pointer;
+            margin: 0 0.3rem;
+        }
+
+        .cart-item-actions button:hover {
+            background-color: var(--accent-pink);
+            color: var(--text-light);
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            color: var(--primary-purple);
+        }
+
+        .checkout-button {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--success-green); /* Verde para o botão de checkout */
+            color: var(--text-light);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s ease;
+            display: flex; /* Para alinhar ícone e texto */
+            justify-content: center;
+            align-items: center;
+            gap: 8px; /* Espaço entre ícone e texto */
+        }
+
+        .checkout-button:hover {
+            background-color: var(--success-green-dark);
+        }
+
+        /* Formulário de Checkout */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-purple);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="tel"],
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="tel"]:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 0 2px rgba(255, 105, 180, 0.2);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--primary-purple);
+            color: var(--text-light);
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+            margin-top: auto; /* Empurra o rodapé para baixo */
+        }
+
+        footer .slogan {
+            font-size: 1.2rem; /* Maior */
+            font-weight: 700; /* Mais forte */
+            letter-spacing: 1px; /* Espaçamento entre letras */
+            margin-bottom: 0.5rem;
+            /* text-shadow removido conforme solicitado */
+        }
+
+        footer p {
+            margin: 0.3rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Lampada Magica Macapá</h1>
+            <p class="header-slogan"><span class="magic-icon">✨</span> Catálogo Mágico <span class="magic-icon">✨</span></p>
+        </header>
+
+        <nav>
+            <a href="#" class="nav-link active" data-target="catalog-section">Catálogo</a>
+            <a href="#" class="nav-link" data-target="cart-section">Carrinho</a>
+            <a href="#" class="nav-link" data-target="checkout-section">Finalizar</a>
+        </nav>
+
+        <main>
+            <!-- Seção do Catálogo de Produtos -->
+            <section id="catalog-section" class="app-section">
+                <h2>Nossos Produtos Mágicos</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/150x120/D8BFD8/8A2BE2?text=Vela" alt="Vela Aromática Encantada">
+                        <h3>Vela Aromática Encantada</h3>
+                        <p class="price">R$ 39,90</p>
+                        <button class="add-to-cart" data-name="Vela Aromática Encantada" data-price="39.90">Adicionar ao Carrinho</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/150x120/FF69B4/FFFFFF?text=Colar" alt="Colar de Cristal Lunar">
+                        <h3>Colar de Cristal Lunar</h3>
+                        <p class="price">R$ 65,00</p>
+                        <button class="add-to-cart" data-name="Colar de Cristal Lunar" data-price="65.00">Adicionar ao Carrinho</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/150x120/8A2BE2/FFFFFF?text=Pedra" alt="Pedra Natural da Sorte">
+                        <h3>Pedra Natural da Sorte</h3>
+                        <p class="price">R$ 29,90</p>
+                        <button class="add-to-cart" data-name="Pedra Natural da Sorte" data-price="29.90">Adicionar ao Carrinho</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/150x120/D8BFD8/8A2BE2?text=Incensário" alt="Incensário Místico">
+                        <h3>Incensário Místico</h3>
+                        <p class="price">R$ 55,50</p>
+                        <button class="add-to-cart" data-name="Incensário Místico" data-price="55.50">Adicionar ao Carrinho</button>
+                    </div>
+                    <div class="product-card">
+                        <img src="https://via.placeholder.com/150x120/FF69B4/FFFFFF?text=Kit" alt="Kit Banho Energético">
+                        <h3>Kit Banho Energético</h3>
+                        <p class="price">R$ 72,00</p>
+                        <button class="add-to-cart" data-name="Kit Banho Energético" data-price="72.00">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção do Carrinho -->
+            <section id="cart-section" class="app-section" style="display: none;">
+                <h2>Seu Carrinho</h2>
+                <div id="cart-items-list">
+                    <!-- Itens do carrinho serão inseridos aqui pelo JavaScript -->
+                    <p>Seu carrinho está vazio.</p>
+                </div>
+                <div class="cart-total">
+                    Total: <span id="cart-total-value">R$ 0,00</span>
+                </div>
+                <button id="proceed-to-checkout" class="checkout-button">
+                    <span class="icon">🛒</span> Finalizar Pedido
+                </button>
+            </section>
+
+            <!-- Seção de Finalização do Pedido (Checkout) -->
+            <section id="checkout-section" class="app-section" style="display: none;">
+                <h2>Dados para o Pedido</h2>
+                <div class="checkout-form">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" placeholder="Seu nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp</label>
+                        <input type="tel" id="whatsapp" placeholder="(DD) 9XXXX-XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="endereco">Endereço de Entrega</label>
+                        <input type="text" id="endereco" placeholder="Rua, Número, Bairro, Cidade" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pagamento">Forma de Pagamento</label>
+                        <select id="pagamento" required>
+                            <option value="">Selecione</option>
+                            <option value="pix">PIX</option>
+                            <option value="cartao">Cartão de Crédito (até 3x sem juros)</option>
+                        </select>
+                    </div>
+                    <button id="send-whatsapp-order" class="checkout-button">
+                        <span class="icon">📱</span> Enviar Pedido via WhatsApp
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p class="slogan">Seu pedido é uma ordem.</p>
+            <p>Av. Amazonas, 57 Pacoval Macapá Amapá</p>
+            <p>&copy; 2026 Lampada Magica. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        let cart = []; // Array para armazenar os itens do carrinho
+
+        // Função para atualizar a exibição do carrinho
+        function updateCartDisplay() {
+            const cartItemsList = document.getElementById('cart-items-list');
+            const cartTotalValue = document.getElementById('cart-total-value');
+            cartItemsList.innerHTML = ''; // Limpa a lista atual
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = '<p>Seu carrinho está vazio.</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    const itemElement = document.createElement('div');
+                    itemElement.classList.add('cart-item');
+                    itemElement.innerHTML = `
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <span>R$ ${item.price.toFixed(2)} x ${item.quantity}</span>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button data-index="${index}" data-action="decrease">-</button>
+                            <span>${item.quantity}</span>
+                            <button data-index="${index}" data-action="increase">+</button>
+                        </div>
+                    `;
+                    cartItemsList.appendChild(itemElement);
+                    total += item.price * item.quantity;
+                });
+            }
+            cartTotalValue.textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const appSections = document.querySelectorAll('.app-section');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const proceedToCheckoutButton = document.getElementById('proceed-to-checkout');
+            const sendWhatsappOrderButton = document.getElementById('send-whatsapp-order');
+            const cartItemsList = document.getElementById('cart-items-list');
+
+            // Função para mostrar a seção correta
+            function showSection(targetId) {
+                appSections.forEach(section => {
+                    section.style.display = 'none';
+                });
+                document.getElementById(targetId).style.display = 'block';
+
+                navLinks.forEach(link => {
+                    if (link.dataset.target === targetId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+
+            // Navegação entre as abas
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.dataset.target;
+                    showSection(targetId);
+                    if (targetId === 'cart-section') {
+                        updateCartDisplay(); // Atualiza o carrinho ao navegar para ele
+                    }
+                });
+            });
+
+            // Adicionar ao carrinho
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const productName = button.dataset.name;
+                    const productPrice = parseFloat(button.dataset.price);
+
+                    const existingItem = cart.find(item => item.name === productName);
+                    if (existingItem) {
+                        existingItem.quantity++;
+                    } else {
+                        cart.push({ name: productName, price: productPrice, quantity: 1 });
+                    }
+                    alert(`${productName} adicionado ao carrinho!`);
+                    updateCartDisplay(); // Atualiza o display do carrinho (mesmo que não esteja visível)
+                });
+            });
+
+            // Ações de aumentar/diminuir quantidade no carrinho
+            cartItemsList.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON') {
+                    const index = parseInt(e.target.dataset.index);
+                    const action = e.target.dataset.action;
+
+                    if (action === 'increase') {
+                        cart[index].quantity++;
+                    } else if (action === 'decrease') {
+                        cart[index].quantity--;
+                        if (cart[index].quantity <= 0) {
+                            cart.splice(index, 1); // Remove o item se a quantidade for 0
+                        }
+                    }
+                    updateCartDisplay();
+                }
+            });
+
+            // Botão "Finalizar Pedido" no carrinho
+            if (proceedToCheckoutButton) {
+                proceedToCheckoutButton.addEventListener('click', () => {
+                    if (cart.length === 0) {
+                        alert('Seu carrinho está vazio. Adicione produtos antes de finalizar o pedido.');
+                        return;
+                    }
+                    showSection('checkout-section');
+                });
+            }
+
+            // Botão "Enviar Pedido via WhatsApp"
+            if (sendWhatsappOrderButton) {
+                sendWhatsappOrderButton.addEventListener('click', () => {
+                    const nome = document.getElementById('nome').value;
+                    const whatsapp = document.getElementById('whatsapp').value;
+                    const endereco = document.getElementById('endereco').value;
+                    const pagamento = document.getElementById('pagamento').value;
+
+                    if (!nome || !whatsapp || !endereco || !pagamento) {
+                        alert('Por favor, preencha todos os campos para finalizar o pedido.');
+                        return;
+                    }
+
+                    let orderDetails = `*Pedido Lampada Magica Macapá*\n\n`;
+                    orderDetails += `*Cliente:* ${nome}\n`;
+                    orderDetails += `*WhatsApp:* ${whatsapp}\n`;
+                    orderDetails += `*Endereço:* ${endereco}\n`;
+                    orderDetails += `*Forma de Pagamento:* ${pagamento === 'pix' ? 'PIX' : 'Cartão de Crédito (até 3x sem juros)'}\n\n`;
+                    orderDetails += `*Itens do Pedido:*\n`;
+
+                    let totalOrder = 0;
+                    cart.forEach(item => {
+                        orderDetails += `- ${item.name} (x${item.quantity}) - R$ ${(item.price * item.quantity).toFixed(2)}\n`;
+                        totalOrder += item.price * item.quantity;
+                    });
+
+                    orderDetails += `\n*Total do Pedido:* R$ ${totalOrder.toFixed(2)}\n\n`;
+                    orderDetails += `Aguardamos sua confirmação!`;
+
+                    // Número de WhatsApp da loja (substitua pelo número real)
+                    const storeWhatsappNumber = '5596999999999'; // Ex: 5596988887777 (código do país + DDD + número)
+
+                    const whatsappUrl = `https://api.whatsapp.com/send?phone=${storeWhatsappNumber}&text=${encodeURIComponent(orderDetails)}`;
+
+                    window.open(whatsappUrl, '_blank');
+                    alert('Seu pedido foi gerado! Clique em "Enviar" no WhatsApp para finalizar.');
+
+                    // Opcional: Limpar carrinho e formulário após o envio
+                    cart = [];
+                    updateCartDisplay();
+                    document.getElementById('nome').value = '';
+                    document.getElementById('whatsapp').value = '';
+                    document.getElementById('endereco').value = '';
+                    document.getElementById('pagamento').value = '';
+                    showSection('catalog-section'); // Volta para o catálogo
+                });
+            }
+
+            // Inicializa mostrando a seção do catálogo
+            showSection('catalog-section');
+        });
+    </script>
+</body>
+</html>
